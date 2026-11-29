@@ -9,9 +9,9 @@
 </head>
 
 <body>
-</nav>
     <header>
         <h1>Selamat datang di portofolio Saya!</h1>
+        <button id="mode">☀️ Mode terang</button>
         <nav>
             <ul class="menu">
                 <li><a href="#data-diri">data diri</a></li>
@@ -21,8 +21,8 @@
                 <li><a href="#pendidikan">pendidikan</a></li>
                 <li><a href="#kontak">Kontak</a></li>
             </ul>
+            </nav>
     </header>
-        </nav>
 
     <main>
         <section id="data-diri">
@@ -70,6 +70,22 @@
     </main>
     <footer>
         <p>2026 Rambo. All rights reserved.</p>
-    </footer>     
+    </footer>
+
+    <script>
+        // 1. PILIH
+        const modeButton = document.querySelector("#mode");
+
+        // 2. AWASI
+        modeButton.addEventListener("click", function () {
+            // 3. UBAH
+            document.body.classList.toggle("terang");
+            if (document.body.classList.contains("terang")) {
+                modeButton.textContent = "🌙 Mode gelap";   // sedang terang → tawarkan gelap
+            } else {
+                modeButton.textContent = "☀️ Mode terang";    // sedang gelap → tawarkan terang
+            }
+        });
+    </script>
 </body>
 </html>

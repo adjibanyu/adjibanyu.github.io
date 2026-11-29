@@ -67,6 +67,15 @@ img {
   height: auto;        /* tinggi menyesuaikan, supaya foto tidak gepeng */
 }
 
+body.terang {
+  background-color: white;
+  color: black;
+}
+
+body.terang h1 {
+  color: #000211;
+}
+
 @media (max-width: 600px) {
   /* semua aturan di sini HANYA berlaku kalau lebar layar ≤ 600px */
 

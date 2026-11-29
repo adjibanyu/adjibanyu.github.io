@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Latihan JavaScript</title>
+  <style>
+    .gelap {
+      background-color: #111;
+      color: white;
+    }
+  </style>
+</head>
+<body>
+  <h1 id="judul">Halo!</h1>
+  <button id="tombol">Klik saya</button>
+  <button id="reset">Reset</button>
+  <button id="mode">Mode Gelap</button>
+
+  <script>
+    // 1. PILIH elemen (seperti selector CSS!)
+const judul = document.querySelector("#judul");
+judul.textContent = "Halo, Adji!";
+const tombol = document.querySelector("#tombol");
+const modeButton = document.querySelector("#mode");
+
+let jumlah = 0;
+
+tombol.addEventListener("click", function () {
+    jumlah = jumlah + 1;
+    judul.textContent = `Sudah diklik ${jumlah} kali`;
+    if (jumlah >= 20) {
+        judul.textContent = "Udah berhenti, jangan terlalu banyak Bos! 🤏🏽";
+    } else if (jumlah >= 10) {
+        judul.textContent = "Wah, rajin sekali Bos! 🔥";
+    }
+  });
+
+const resetButton = document.querySelector("#reset");
+resetButton.addEventListener("click", function () {
+    jumlah = 0;
+    judul.textContent = "Hitungan, direset!";
+  });
+
+
+modeButton.addEventListener("click", function () {
+  // tekan saklar
+  document.body.classList.toggle("gelap");
+
+  // lihat: sekarang gelap atau tidak?
+  if (document.body.classList.contains("gelap")) {
+    modeButton.textContent = "☀️ Mode terang";   // sedang gelap → tawarkan terang
+  } else {
+    modeButton.textContent = "🌙 Mode gelap";    // sedang terang → tawarkan gelap
+  }
+});
+  </script>
+</body>
+</html>
+
